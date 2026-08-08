@@ -17,7 +17,7 @@ export function CtaSection({
     <section className="relative overflow-hidden bg-navy-deep">
       <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-teal/20 blur-3xl animate-gradient-glow" />
       <div className="pointer-events-none absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-teal-light/10 blur-3xl" />
-      <div className="container-page relative py-20 text-center md:py-24">
+      <div className="container-page relative py-14 text-center md:py-20">
         <Reveal>
           <p className="eyebrow text-teal-light">GET IN TOUCH</p>
           <h2 className="mx-auto mt-3 max-w-2xl text-3xl font-bold text-white sm:text-4xl">{heading}</h2>

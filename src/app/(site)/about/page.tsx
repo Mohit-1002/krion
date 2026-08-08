@@ -24,7 +24,7 @@ export default function AboutPage() {
       />
 
       <section className="bg-white">
-        <div className="container-page grid items-center gap-12 py-20 md:py-24 lg:grid-cols-2 lg:gap-16">
+        <div className="container-page grid items-center gap-12 py-14 md:py-20 lg:grid-cols-2 lg:gap-16">
           <Reveal direction="right">
             <p className="eyebrow">ABOUT KRION INTERNATIONAL</p>
             <h2 className="section-title mt-3">A Dependable Connection for Your Requirements.</h2>

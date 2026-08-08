@@ -9,7 +9,7 @@ export function StatsSection({ stats }: { stats: StatData[] }) {
   if (!stats.length) return null;
   return (
     <section className="bg-navy-deep">
-      <div className="container-page py-20">
+      <div className="container-page py-14 md:py-20">
         <div className="mx-auto max-w-2xl text-center">
           <p className="eyebrow text-teal-light">OUR COMMITMENT</p>
           <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { FirebaseAdmin } from "@/components/admin/FirebaseAdmin";
+import AdminClient from "@/components/admin/AdminClient";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Admin — Krion International",
@@ -7,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function AdminPage() {
-  return <FirebaseAdmin />;
+  return <AdminClient />;
 }

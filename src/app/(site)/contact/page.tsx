@@ -30,7 +30,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Sear
       />
 
       <section className="bg-white">
-        <div className="container-page grid gap-12 py-20 md:py-24 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+        <div className="container-page grid gap-12 py-14 md:py-20 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <div>
             <p className="eyebrow">GET IN TOUCH</p>
             <h2 className="section-title mt-3">Share Your Requirement</h2>

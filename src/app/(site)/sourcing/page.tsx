@@ -31,7 +31,7 @@ export default function SourcingPage() {
       />
 
       <section className="bg-white">
-        <div className="container-page py-20 md:py-24">
+        <div className="container-page py-14 md:py-20">
           <Reveal>
             <div className="max-w-2xl">
               <p className="eyebrow">HOW WE WORK</p>

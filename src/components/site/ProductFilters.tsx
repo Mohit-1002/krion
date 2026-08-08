@@ -11,7 +11,7 @@ export function ProductFilters({ categories }: { categories: Cat[] }) {
   const params = useSearchParams();
   const [q, setQ] = useState(params.get("q") ?? "");
   const [isPending, startTransition] = useTransition();
-  const debounce = useRef<ReturnType<typeof setTimeout>>();
+  const debounce = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const category = params.get("category") ?? "";
   const sort = params.get("sort") ?? "featured";

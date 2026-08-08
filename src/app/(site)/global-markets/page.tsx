@@ -25,7 +25,7 @@ export default function GlobalMarketsPage() {
       />
 
       <section className="bg-navy-deep">
-        <div className="container-page grid items-center gap-12 py-20 md:py-24 lg:grid-cols-2 lg:gap-16">
+        <div className="container-page grid items-center gap-12 py-14 md:py-20 lg:grid-cols-2 lg:gap-16">
           <Reveal direction="right">
             <p className="eyebrow text-teal-light">INTERNATIONAL REACH</p>
             <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">Trust Beyond Borders.</h2>

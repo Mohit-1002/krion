@@ -51,7 +51,7 @@ export default async function HomePage() {
 
       {/* About */}
       <section className="bg-white">
-        <div className="container-page grid items-center gap-12 py-20 md:py-24 lg:grid-cols-2 lg:gap-16">
+        <div className="container-page grid items-center gap-12 py-14 md:py-20 lg:grid-cols-2 lg:gap-16">
           <Reveal direction="right">
             <p className="eyebrow">{ABOUT.tag}</p>
             <h2 className="section-title mt-3">{ABOUT.heading}</h2>
@@ -71,7 +71,7 @@ export default async function HomePage() {
 
       {/* Product Categories */}
       <section className="bg-offwhite">
-        <div className="container-page py-20 md:py-24">
+        <div className="container-page py-14 md:py-20">
           <div className="max-w-2xl">
             <p className="eyebrow">OUR PRODUCTS</p>
             <h2 className="section-title mt-3">Diverse Products. One Trusted Connection.</h2>
@@ -96,7 +96,7 @@ export default async function HomePage() {
 
       {/* Sourcing Process */}
       <section className="bg-white">
-        <div className="container-page py-20 md:py-24">
+        <div className="container-page py-14 md:py-20">
           <Reveal>
             <div className="max-w-2xl">
               <p className="eyebrow">OUR APPROACH</p>
@@ -111,7 +111,7 @@ export default async function HomePage() {
 
       {/* Quality & Documentation */}
       <section className="bg-offwhite">
-        <div className="container-page grid items-center gap-12 py-20 md:py-24 lg:grid-cols-2 lg:gap-16">
+        <div className="container-page grid items-center gap-12 py-14 md:py-20 lg:grid-cols-2 lg:gap-16">
           <Reveal direction="right">
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-soft">
               <Image src={IMG.quality} alt="Quality documentation" fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
@@ -143,7 +143,7 @@ export default async function HomePage() {
 
       {/* Global Markets preview */}
       <section className="bg-navy-deep">
-        <div className="container-page grid items-center gap-12 py-20 md:py-24 lg:grid-cols-2 lg:gap-16">
+        <div className="container-page grid items-center gap-12 py-14 md:py-20 lg:grid-cols-2 lg:gap-16">
           <Reveal direction="right">
             <p className="eyebrow text-teal-light">GLOBAL MARKETS</p>
             <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">Trust Beyond Borders.</h2>

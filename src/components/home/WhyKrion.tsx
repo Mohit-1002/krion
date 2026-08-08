@@ -13,7 +13,7 @@ const items = [
 export function WhyKrion() {
   return (
     <section className="bg-offwhite">
-      <div className="container-page py-20 md:py-24">
+      <div className="container-page py-14 md:py-20">
         <div className="max-w-2xl">
           <p className="eyebrow">WHY KRION</p>
           <h2 className="section-title mt-3">Why Partner With Krion?</h2>

@@ -33,7 +33,7 @@ export default function QualityPage() {
       />
 
       <section className="bg-white">
-        <div className="container-page grid items-center gap-12 py-20 md:py-24 lg:grid-cols-2 lg:gap-16">
+        <div className="container-page grid items-center gap-12 py-14 md:py-20 lg:grid-cols-2 lg:gap-16">
           <Reveal direction="right">
             <p className="eyebrow">DOCUMENTATION & QUALITY</p>
             <h2 className="section-title mt-3">Quality Creates Confidence. Consistency Builds Trust.</h2>

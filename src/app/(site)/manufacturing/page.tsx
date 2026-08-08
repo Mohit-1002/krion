@@ -31,7 +31,7 @@ export default function ManufacturingPage() {
       />
 
       <section className="bg-white">
-        <div className="container-page py-20 md:py-24">
+        <div className="container-page py-14 md:py-20">
           <Reveal>
             <div className="mx-auto max-w-3xl text-center">
               <p className="eyebrow">MANUFACTURING APPROACH</p>
