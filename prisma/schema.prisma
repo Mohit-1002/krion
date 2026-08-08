@@ -1,0 +1,120 @@
+// Krion International — Prisma schema (SQLite — zero-setup, single local file)
+// Docs: https://pris.ly/d/prisma-schema
+//
+// Want production Postgres later? Change provider to "postgresql", set a Postgres
+// DATABASE_URL, and (optionally) convert `gallery`/`documents` back to String[] and
+// `role`/`status` to enums. Everything else stays the same.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String // bcrypt hash
+  role      String   @default("ADMIN") // ADMIN | EDITOR
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Category {
+  id               String    @id @default(cuid())
+  name             String
+  slug             String    @unique
+  shortDescription String?
+  description      String?
+  imageUrl         String?
+  metaTitle        String?
+  metaDescription  String?
+  displayOrder     Int       @default(0)
+  isActive         Boolean   @default(true)
+  products         Product[]
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@index([isActive, displayOrder])
+}
+
+model Product {
+  id               String   @id @default(cuid())
+  categoryId       String
+  category         Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  name             String
+  slug             String   @unique
+  shortDescription String?
+  description      String?
+  imageUrl         String?
+  gallery          String   @default("[]") // JSON-encoded string[]
+  casNumber        String?
+  chemicalFormula  String?
+  grade            String?
+  application      String?
+  industries       String?
+  packaging        String?
+  moq              String?
+  availability     String?
+  origin           String?
+  specification    String?
+  brochureUrl      String?
+  documents        String   @default("[]") // JSON-encoded string[]
+  featured         Boolean  @default(false)
+  isActive         Boolean  @default(true)
+  displayOrder     Int      @default(0)
+  metaTitle        String?
+  metaDescription  String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([categoryId])
+  @@index([isActive, featured])
+}
+
+model Inquiry {
+  id                 String   @id @default(cuid())
+  name               String
+  companyName        String?
+  email              String
+  phone              String?
+  productName        String?
+  casNumber          String?
+  quantity           String?
+  specification      String?
+  application        String?
+  destinationCountry String?
+  message            String?
+  status             String   @default("NEW") // NEW | CONTACTED | IN_PROGRESS | QUOTED | CLOSED
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@index([status, createdAt])
+}
+
+// Flexible key/value CMS store for homepage/section/contact content.
+model SiteSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  type      String   @default("text") // text | textarea | number | boolean | json
+  group     String   @default("general")
+  label     String?
+  updatedAt DateTime @updatedAt
+}
+
+// Configurable homepage statistics.
+model Stat {
+  id           String   @id @default(cuid())
+  number       String
+  title        String
+  description  String?
+  displayOrder Int      @default(0)
+  isVisible    Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
