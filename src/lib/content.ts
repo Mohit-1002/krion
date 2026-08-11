@@ -2,23 +2,23 @@
 
 export const CONTACT = {
   email: "info@krioninternational.com",
-  location: "Ahmedabad, Gujarat, India",
+  location: "C-359, SOBO Center, Gala Gymkhana Road, South Bopal, Ahmedabad - 380058, Gujarat, India",
   whatsapp: "918511888793",
 };
 
 export const HERO = {
   tag: "GUIDED BY TRUST",
-  heading: "Reliable Connections. Responsible Solutions.",
+  heading: "A Diverse Portfolio Across Pharmaceutical & Specialty Industries.",
   subheading:
-    "Connecting customers with dependable pharmaceutical, chemical, nutraceutical, botanical and specialty ingredient solutions.",
+    "offers a comprehensive portfolio of Pharma Intermediates, Fine Chemicals, Excipients, Feed Products, Herbal & Phytoextracts, Essential Oils & Aroma Chemicals, and Specialty Chemicals, supporting diverse requirements across pharmaceutical, healthcare, nutraceutical, nutrition and industrial applications. With a strong focus on quality, consistency and responsible business practices, we strive to build lasting relationships and deliver dependable value to our customers",
   primaryCta: "Explore Our Products",
   secondaryCta: "Send Your Requirement",
 };
 
 export const ABOUT = {
   tag: "WELCOME TO KRION",
-  heading: "Trust Is the Foundation of Every Strong Partnership.",
-  body: "Krion International is an India-based chemical and ingredient solutions company focused on dependable relationships, transparent communication and responsible commitments. We work with established manufacturing partners and qualified suppliers to support customer requirements across diverse product categories.",
+  heading: "Built on Trust. Driven by Possibilities.",
+  body: "Krion International brings together a diverse portfolio of pharmaceutical, chemical, nutraceutical, botanical and specialty products for customers across multiple industries. Through established supply relationships and a quality-focused approach, we strive to deliver dependable products, responsive support and lasting value to every partnership.",
   cta: "Know More About Krion",
 };
 

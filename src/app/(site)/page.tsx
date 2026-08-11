@@ -3,9 +3,10 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, FileCheck2 } from "lucide-react";
 import { getCategoryCounts } from "@/lib/products";
 import { CATEGORIES } from "@/lib/categories";
-import { HERO, ABOUT, CTA, STATS } from "@/lib/content";
+import { ABOUT, CTA, STATS } from "@/lib/content";
 import { IMG } from "@/lib/images";
 import { Hero } from "@/components/home/Hero";
+import { HeroCards } from "@/components/home/HeroCards";
 import { TrustStrip } from "@/components/home/TrustStrip";
 import { WhyKrion } from "@/components/home/WhyKrion";
 import { StatsSection } from "@/components/home/StatsSection";
@@ -39,13 +40,9 @@ export default async function HomePage() {
 
   return (
     <>
-      <Hero
-        tag={HERO.tag}
-        heading={HERO.heading}
-        subheading={HERO.subheading}
-        primaryCta={HERO.primaryCta}
-        secondaryCta={HERO.secondaryCta}
-      />
+      <Hero />
+
+      <HeroCards />
 
       <TrustStrip />
 

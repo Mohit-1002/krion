@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     siteName: "Krion International",
     title: "Krion International — Guided by Trust",
     description:
-      "Reliable chemical and ingredient sourcing supported by responsible sourcing and quality-focused coordination.",
+      "Reliable chemicallllllll and ingredient sourcing supported by responsible sourcing and quality-focused coordination.",
     url: SITE_URL,
   },
   twitter: {

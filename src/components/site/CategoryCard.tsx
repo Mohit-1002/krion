@@ -2,18 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  FlaskConical,
-  TestTubes,
-  Beaker,
-  Pill,
-  HeartPulse,
-  Leaf,
-  Droplets,
-  Wheat,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight, FlaskConical, TestTubes, Beaker, Pill, Leaf, Droplets, Search, type LucideIcon } from "lucide-react";
 
 export type CategoryCardData = {
   name: string;
@@ -23,14 +12,13 @@ export type CategoryCardData = {
 };
 
 const ICONS: Record<string, LucideIcon> = {
-  "pharmaceutical-intermediates": FlaskConical,
-  "fine-chemicals": TestTubes,
+  excipients: Pill,
+  "api-intermediates": TestTubes,
+  "fine-chemicals": FlaskConical,
   "specialty-chemicals": Beaker,
-  "pharmaceutical-excipients": Pill,
-  "nutraceutical-ingredients": HeartPulse,
-  "herbal-extracts-phytoextracts": Leaf,
+  "herbal-extract-phytochemicals": Leaf,
   "essential-oils-aroma-chemicals": Droplets,
-  "feed-ingredients": Wheat,
+  "requirement-based-sourcing": Search,
 };
 
 export function CategoryCard({ category, index = 0 }: { category: CategoryCardData; index?: number }) {

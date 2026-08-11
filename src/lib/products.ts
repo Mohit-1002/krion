@@ -9,6 +9,7 @@ export type Product = {
   id: string;
   name: string;
   category: string; // category slug
+  group: string; // sub-group heading
   casNumber: string;
   grade: string;
   application: string;
@@ -45,6 +46,7 @@ function mapDoc(doc: FsDocument): Product {
     id,
     name: str(f.name),
     category: str(f.category),
+    group: str(f.group),
     casNumber: str(f.casNumber),
     grade: str(f.grade),
     application: str(f.application),
@@ -60,6 +62,7 @@ function seedProducts(): Product[] {
     id: `seed-${slugify(p.name)}`,
     name: p.name,
     category: p.category,
+    group: p.group ?? "",
     casNumber: p.casNumber ?? "",
     grade: p.grade ?? "",
     application: p.application ?? "",

@@ -1,5 +1,5 @@
-// Fixed category list (products reference these by slug). Edit here to change
-// categories — they rarely change, so they live in code (not the database).
+// Fixed category list (products reference these by slug), configured from the
+// company's product sheet. Order here controls the display order everywhere.
 
 export type Category = {
   slug: string;
@@ -10,46 +10,39 @@ export type Category = {
 
 export const CATEGORIES: Category[] = [
   {
-    slug: "pharmaceutical-intermediates",
-    name: "Pharmaceutical Intermediates",
-    shortDescription: "Specialized building blocks and intermediates.",
+    slug: "excipients",
+    name: "Excipients",
+    shortDescription: "Pharma & nutraceutical excipients and ingredients.",
     intro:
-      "Pharmaceutical intermediates are the specialized building blocks used in the synthesis of active pharmaceutical ingredients. Krion International supports sourcing and supply of intermediates against your specification, quantity and application.",
+      "Functional excipients and ingredients supporting pharmaceutical and nutraceutical formulations. Share your specification, grade and quantity for suitable options.",
+  },
+  {
+    slug: "api-intermediates",
+    name: "API Intermediates",
+    shortDescription: "Intermediates for API synthesis.",
+    intro:
+      "Intermediates supporting the synthesis of active pharmaceutical ingredients. Share your product, specification and quantity for sourcing support.",
   },
   {
     slug: "fine-chemicals",
     name: "Fine Chemicals",
-    shortDescription: "For research, pharmaceutical and industrial use.",
+    shortDescription: "Intermediates and derivatives for synthesis.",
     intro:
-      "Fine chemicals for research, pharmaceutical and industrial applications, sourced against your required grade and specification through our supply network.",
+      "Fine chemicals and intermediates across bromine, lithium, pyridine, boronic acid, organosilane and related derivatives. Share your requirement for suitable options.",
   },
   {
     slug: "specialty-chemicals",
     name: "Specialty Chemicals",
-    shortDescription: "Performance-oriented chemical solutions.",
+    shortDescription: "Performance-oriented specialty chemicals.",
     intro:
-      "Performance-oriented specialty chemicals supporting diverse industrial applications. Share your requirement for suitable sourcing options.",
+      "Performance-oriented specialty chemicals for diverse applications. Share your requirement for suitable sourcing options.",
   },
   {
-    slug: "pharmaceutical-excipients",
-    name: "Pharmaceutical Excipients",
-    shortDescription: "Functional formulation ingredients.",
+    slug: "herbal-extract-phytochemicals",
+    name: "Herbal Extract & Phytochemicals",
+    shortDescription: "Standardized extracts and phytochemicals.",
     intro:
-      "Pharmaceutical excipients support the stability, delivery and performance of formulations across solid, liquid and semi-solid dosage forms. We supply excipients against your specification and documentation requirements.",
-  },
-  {
-    slug: "nutraceutical-ingredients",
-    name: "Nutraceutical Ingredients",
-    shortDescription: "Nutrition and wellness ingredients.",
-    intro:
-      "Nutraceutical ingredients for nutrition and wellness products, supplied against your required grade, specification and application.",
-  },
-  {
-    slug: "herbal-extracts-phytoextracts",
-    name: "Herbal Extracts & Phytoextracts",
-    shortDescription: "Botanical and standardized extracts.",
-    intro:
-      "Botanical and standardized herbal extracts and phytoextracts for nutraceutical, food and personal care applications, sourced to your specification.",
+      "Standardized herbal extracts and phytochemical active ingredients for nutraceutical and wellness applications. Share your specification for suitable options.",
   },
   {
     slug: "essential-oils-aroma-chemicals",
@@ -59,11 +52,11 @@ export const CATEGORIES: Category[] = [
       "Natural essential oils and aroma chemicals for flavour, fragrance and personal care applications. Share your requirement for suitable options.",
   },
   {
-    slug: "feed-ingredients",
-    name: "Feed Ingredients",
-    shortDescription: "Selected animal nutrition ingredients.",
+    slug: "requirement-based-sourcing",
+    name: "Requirement-Based Sourcing",
+    shortDescription: "Sourcing beyond the published portfolio.",
     intro:
-      "Selected feed ingredients for animal nutrition, supplied against your required specification and application.",
+      "Products beyond the published portfolio may be evaluated through our network. Share your requirement and our team will explore suitable sourcing options.",
   },
 ];
 

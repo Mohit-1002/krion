@@ -34,8 +34,19 @@ export default async function CategoryPage({ params }: { params: Params }) {
 
   const products = await getProductsByCategory(slug);
   const showCas = products.some((p) => p.casNumber);
-  const showGrade = products.some((p) => p.grade);
   const showApplication = products.some((p) => p.application);
+
+  // Group products by their sub-group heading, preserving order.
+  const groups: { name: string; items: typeof products }[] = [];
+  for (const p of products) {
+    const g = p.group || "";
+    let bucket = groups.find((x) => x.name === g);
+    if (!bucket) {
+      bucket = { name: g, items: [] };
+      groups.push(bucket);
+    }
+    bucket.items.push(p);
+  }
 
   return (
     <>
@@ -99,38 +110,49 @@ export default async function CategoryPage({ params }: { params: Params }) {
 
               {products.length > 0 ? (
                 <>
-                  <div className="mt-8 overflow-hidden rounded-xl border border-[#dbe5e8]">
-                    <div className="overflow-x-auto">
-                      <table className="w-full text-sm">
-                        <thead>
-                          <tr className="bg-navy-deep text-left text-white">
-                            <th className="px-4 py-3.5 font-semibold">Product Name</th>
-                            {showCas && <th className="px-4 py-3.5 font-semibold">CAS Number</th>}
-                            {showGrade && <th className="px-4 py-3.5 font-semibold">Grade</th>}
-                            {showApplication && <th className="px-4 py-3.5 font-semibold">Application</th>}
-                            <th className="px-4 py-3.5 text-right font-semibold">Enquiry</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {products.map((p, i) => (
-                            <tr key={p.id} className={i % 2 ? "bg-offwhite/60" : "bg-white"}>
-                              <td className="px-4 py-3 font-semibold text-navy-deep">{p.name}</td>
-                              {showCas && <td className="px-4 py-3 text-[#4a5a68]">{p.casNumber || "—"}</td>}
-                              {showGrade && <td className="px-4 py-3 text-[#4a5a68]">{p.grade || "—"}</td>}
-                              {showApplication && <td className="px-4 py-3 text-[#4a5a68]">{p.application || "—"}</td>}
-                              <td className="px-4 py-3 text-right">
-                                <Link
-                                  href={`/contact?product=${encodeURIComponent(p.name)}${p.casNumber ? `&cas=${encodeURIComponent(p.casNumber)}` : ""}`}
-                                  className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-semibold text-teal hover:underline"
-                                >
-                                  <MessageSquarePlus className="h-3.5 w-3.5" /> Enquire
-                                </Link>
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
+                  <div className="mt-8 space-y-8">
+                    {groups.map((grp) => (
+                      <div key={grp.name || "default"}>
+                        {grp.name && (
+                          <h3 className="mb-3 flex items-center gap-2 text-lg font-semibold text-navy-deep">
+                            <span className="h-4 w-1 rounded-full bg-teal" />
+                            {grp.name}
+                            <span className="text-sm font-medium text-[#7a8b98]">({grp.items.length})</span>
+                          </h3>
+                        )}
+                        <div className="overflow-hidden rounded-xl border border-[#dbe5e8]">
+                          <div className="overflow-x-auto">
+                            <table className="w-full text-sm">
+                              <thead>
+                                <tr className="bg-navy-deep text-left text-white">
+                                  <th className="px-4 py-3.5 font-semibold">Product Name</th>
+                                  {showCas && <th className="px-4 py-3.5 font-semibold">CAS Number</th>}
+                                  {showApplication && <th className="px-4 py-3.5 font-semibold">Application</th>}
+                                  <th className="px-4 py-3.5 text-right font-semibold">Enquiry</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {grp.items.map((p, i) => (
+                                  <tr key={p.id} className={i % 2 ? "bg-offwhite/60" : "bg-white"}>
+                                    <td className="px-4 py-3 font-semibold text-navy-deep">{p.name}</td>
+                                    {showCas && <td className="px-4 py-3 text-[#4a5a68]">{p.casNumber || "—"}</td>}
+                                    {showApplication && <td className="px-4 py-3 text-[#4a5a68]">{p.application || "—"}</td>}
+                                    <td className="px-4 py-3 text-right">
+                                      <Link
+                                        href={`/contact?product=${encodeURIComponent(p.name)}${p.casNumber ? `&cas=${encodeURIComponent(p.casNumber)}` : ""}`}
+                                        className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-semibold text-teal hover:underline"
+                                      >
+                                        <MessageSquarePlus className="h-3.5 w-3.5" /> Enquire
+                                      </Link>
+                                    </td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
                   </div>
                   <p className="mt-4 text-xs text-[#7a8b98]">
                     Listing is indicative. Availability, grade and documentation are confirmed per requirement.

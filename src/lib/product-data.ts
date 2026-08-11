@@ -1,81 +1,312 @@
-// Product catalog shown on the site (no database needed). Grouped by category slug.
+// Product catalog — configured exactly from the company's product sheet.
+// Grouped by category slug; `group` = the sub-group heading shown on the page.
 // The admin panel (Firestore) can add more or override these by name + category.
-//
-// NOTE: The items below are an editable STARTER SET (real substances / real CAS
-// numbers) so the category tables are populated. Replace them with your own
-// "Product List1.xlsx" data — just edit the rows here (or send the list as CSV
-// and it will be dropped in for you).
-//
-// Category slugs (must match src/lib/categories.ts):
-//   pharmaceutical-intermediates, fine-chemicals, specialty-chemicals,
-//   pharmaceutical-excipients, nutraceutical-ingredients,
-//   herbal-extracts-phytoextracts, essential-oils-aroma-chemicals, feed-ingredients
 
 export type SeedProduct = {
   name: string;
   category: string; // category slug
   casNumber?: string;
-  grade?: string;
   application?: string;
-  packaging?: string;
+  group?: string;
   featured?: boolean;
 };
 
 export const PRODUCT_SEED: SeedProduct[] = [
-  // ── Pharmaceutical Intermediates ──────────────────────────────
-  { name: "Paracetamol (Acetaminophen)", category: "pharmaceutical-intermediates", casNumber: "103-90-2", application: "Analgesic / antipyretic active ingredient", featured: true },
-  { name: "4-Aminophenol", category: "pharmaceutical-intermediates", casNumber: "123-30-8", application: "Key intermediate in paracetamol synthesis" },
-  { name: "Salicylic Acid", category: "pharmaceutical-intermediates", casNumber: "69-72-7", application: "Intermediate for pharmaceuticals and personal care" },
-  { name: "Ibuprofen", category: "pharmaceutical-intermediates", casNumber: "15687-27-1", application: "Non-steroidal anti-inflammatory active ingredient" },
-  { name: "Benzocaine", category: "pharmaceutical-intermediates", casNumber: "94-09-7", application: "Local anaesthetic intermediate" },
+  // ═══════════════ EXCIPIENTS ═══════════════
+  // Pharma Excipients
+  { name: "Polysorbate 80", category: "excipients", group: "Pharma Excipients", casNumber: "9005-65-6" },
+  { name: "Hydroxypropyl Methylcellulose (HPMC)", category: "excipients", group: "Pharma Excipients", casNumber: "9004-65-3" },
+  { name: "Hydroxypropyl Cellulose (HPC)", category: "excipients", group: "Pharma Excipients", casNumber: "9004-64-2" },
+  { name: "Hypromellose Phthalate (HPMCP)", category: "excipients", group: "Pharma Excipients", casNumber: "9050-31-1" },
+  { name: "Crospovidone", category: "excipients", group: "Pharma Excipients", casNumber: "25249-54-1" },
+  { name: "Sodium Starch Glycolate", category: "excipients", group: "Pharma Excipients", casNumber: "9063-38-1" },
+  { name: "Croscarmellose Sodium", category: "excipients", group: "Pharma Excipients", casNumber: "74811-65-7" },
+  { name: "Colloidal Silicon Dioxide", category: "excipients", group: "Pharma Excipients", casNumber: "7631-86-9" },
+  { name: "Microcrystalline Cellulose (MCC)", category: "excipients", group: "Pharma Excipients", casNumber: "9004-34-6" },
+  { name: "CMC Sodium", category: "excipients", group: "Pharma Excipients", casNumber: "9004-32-4" },
+  { name: "Magnesium Stearate", category: "excipients", group: "Pharma Excipients", casNumber: "557-04-0" },
+  { name: "Povidone K30 (PVP K30)", category: "excipients", group: "Pharma Excipients", casNumber: "9003-39-8" },
+  { name: "Povidone K90 (PVP K90)", category: "excipients", group: "Pharma Excipients", casNumber: "9003-39-8" },
+  { name: "Methyl Paraben", category: "excipients", group: "Pharma Excipients", casNumber: "99-76-3" },
+  { name: "Propyl Paraben", category: "excipients", group: "Pharma Excipients", casNumber: "94-13-3" },
+  { name: "Benzalkonium Chloride (50% / 80%)", category: "excipients", group: "Pharma Excipients", casNumber: "8001-54-5" },
 
-  // ── Fine Chemicals ────────────────────────────────────────────
-  { name: "Citric Acid Anhydrous", category: "fine-chemicals", casNumber: "77-92-9", application: "Acidulant, chelating and buffering agent", featured: true },
-  { name: "Acetic Acid Glacial", category: "fine-chemicals", casNumber: "64-19-7", application: "Solvent and chemical intermediate" },
-  { name: "Oxalic Acid", category: "fine-chemicals", casNumber: "144-62-7", application: "Bleaching, cleaning and metal treatment" },
-  { name: "Sodium Benzoate", category: "fine-chemicals", casNumber: "532-32-1", application: "Preservative and intermediate" },
-  { name: "Tartaric Acid", category: "fine-chemicals", casNumber: "87-69-4", application: "Acidulant and stabiliser" },
+  // Nutraceutical Ingredients
+  { name: "Boron Citrate", category: "excipients", group: "Nutraceutical Ingredients", casNumber: "74231-02-0" },
+  { name: "Boron Gluconate", category: "excipients", group: "Nutraceutical Ingredients", casNumber: "13775-24-5" },
+  { name: "Calcium Citrate Malate", category: "excipients", group: "Nutraceutical Ingredients", casNumber: "142606-53-9" },
+  { name: "Calcium D-Saccharate", category: "excipients", group: "Nutraceutical Ingredients", casNumber: "5793-89-5" },
+  { name: "Calcium Levulinate", category: "excipients", group: "Nutraceutical Ingredients", casNumber: "5743-47-5" },
+  { name: "Calcium Orotate", category: "excipients", group: "Nutraceutical Ingredients", casNumber: "22454-86-0" },
+  { name: "Ferric Sodium EDTA", category: "excipients", group: "Nutraceutical Ingredients", casNumber: "15708-41-5" },
+  { name: "Ferric Pyrophosphate", category: "excipients", group: "Nutraceutical Ingredients", casNumber: "10058-44-3" },
+  { name: "Ferric Calcium Citrate", category: "excipients", group: "Nutraceutical Ingredients", casNumber: "53684-61-0" },
+  { name: "Iron Hydroxide Polymaltose", category: "excipients", group: "Nutraceutical Ingredients", casNumber: "16039-64-8" },
+  { name: "Ferrous Glycinate", category: "excipients", group: "Nutraceutical Ingredients", casNumber: "20150-34-9" },
+  { name: "Magnesium Citrate Malate", category: "excipients", group: "Nutraceutical Ingredients", casNumber: "1259381-40-2" },
+  { name: "Magnesium Glycinate", category: "excipients", group: "Nutraceutical Ingredients", casNumber: "14783-68-7" },
+  { name: "Potassium Magnesium Citrate", category: "excipients", group: "Nutraceutical Ingredients", casNumber: "137590-34-2" },
+  { name: "Sodium Selenate", category: "excipients", group: "Nutraceutical Ingredients", casNumber: "13410-01-0" },
+  { name: "Zinc Citrate", category: "excipients", group: "Nutraceutical Ingredients", casNumber: "546-46-3" },
+  { name: "Zinc Picolinate", category: "excipients", group: "Nutraceutical Ingredients", casNumber: "17949-65-4" },
+  { name: "Zinc Ascorbate", category: "excipients", group: "Nutraceutical Ingredients", casNumber: "134343-96-7" },
+  { name: "Zinc Bisglycinate", category: "excipients", group: "Nutraceutical Ingredients", casNumber: "14281-83-5" },
+  { name: "Magnesium L-Threonate", category: "excipients", group: "Nutraceutical Ingredients", casNumber: "778571-57-6" },
+  { name: "Zinc L-Carnosine", category: "excipients", group: "Nutraceutical Ingredients", casNumber: "107667-60-7" },
 
-  // ── Specialty Chemicals ───────────────────────────────────────
-  { name: "Titanium Dioxide", category: "specialty-chemicals", casNumber: "13463-67-7", application: "White pigment and opacifier", featured: true },
-  { name: "Zinc Oxide", category: "specialty-chemicals", casNumber: "1314-13-2", application: "UV protection, rubber and personal care" },
-  { name: "Sodium Lauryl Sulfate", category: "specialty-chemicals", casNumber: "151-21-3", application: "Surfactant and foaming agent" },
-  { name: "Calcium Chloride", category: "specialty-chemicals", casNumber: "10043-52-4", application: "Desiccant, de-icing and industrial use" },
-  { name: "Propylene Glycol", category: "specialty-chemicals", casNumber: "57-55-6", application: "Solvent, humectant and carrier" },
+  // Pharma & Nutraceutical Ingredients
+  { name: "Mannitol", category: "excipients", group: "Pharma & Nutraceutical Ingredients", casNumber: "69-65-8" },
+  { name: "Sucralose", category: "excipients", group: "Pharma & Nutraceutical Ingredients", casNumber: "56038-13-2" },
+  { name: "Aspartame", category: "excipients", group: "Pharma & Nutraceutical Ingredients", casNumber: "22839-47-0" },
+  { name: "Stevia Extract", category: "excipients", group: "Pharma & Nutraceutical Ingredients", casNumber: "57817-89-7" },
+  { name: "Xanthan Gum", category: "excipients", group: "Pharma & Nutraceutical Ingredients", casNumber: "11138-66-2" },
 
-  // ── Pharmaceutical Excipients ─────────────────────────────────
-  { name: "Microcrystalline Cellulose", category: "pharmaceutical-excipients", casNumber: "9004-34-6", application: "Binder, filler and disintegrant", featured: true },
-  { name: "Lactose Monohydrate", category: "pharmaceutical-excipients", casNumber: "64044-51-5", application: "Diluent / filler in tablets and capsules" },
-  { name: "Magnesium Stearate", category: "pharmaceutical-excipients", casNumber: "557-04-0", application: "Lubricant and anti-adherent" },
-  { name: "Povidone (PVP K30)", category: "pharmaceutical-excipients", casNumber: "9003-39-8", application: "Binder and film former" },
-  { name: "Croscarmellose Sodium", category: "pharmaceutical-excipients", casNumber: "74811-65-7", application: "Super-disintegrant for tablets and capsules" },
-  { name: "Colloidal Silicon Dioxide", category: "pharmaceutical-excipients", casNumber: "7631-86-9", application: "Glidant and anti-caking agent" },
+  // Specialty Ingredients
+  { name: "Menthol", category: "excipients", group: "Specialty Ingredients", casNumber: "2216-51-5" },
+  { name: "Calcium Butyrate", category: "excipients", group: "Specialty Ingredients", casNumber: "5743-36-2" },
+  { name: "Sodium Butyrate", category: "excipients", group: "Specialty Ingredients", casNumber: "156-54-7" },
 
-  // ── Nutraceutical Ingredients ─────────────────────────────────
-  { name: "Ascorbic Acid (Vitamin C)", category: "nutraceutical-ingredients", casNumber: "50-81-7", application: "Antioxidant and nutritional supplement", featured: true },
-  { name: "Calcium Carbonate", category: "nutraceutical-ingredients", casNumber: "471-34-1", application: "Calcium source and antacid" },
-  { name: "Zinc Sulfate Monohydrate", category: "nutraceutical-ingredients", casNumber: "7446-19-7", application: "Zinc supplement" },
-  { name: "Biotin", category: "nutraceutical-ingredients", casNumber: "58-85-5", application: "Vitamin B7 for nutrition and wellness" },
-  { name: "Nicotinamide (Vitamin B3)", category: "nutraceutical-ingredients", casNumber: "98-92-0", application: "Vitamin supplement" },
+  // ═══════════════ FINE CHEMICALS ═══════════════
+  // Bromine Derivatives
+  { name: "N-Bromosuccinimide (NBS)", category: "fine-chemicals", group: "Bromine Derivatives", casNumber: "128-08-5" },
+  { name: "1-Bromobutane", category: "fine-chemicals", group: "Bromine Derivatives", casNumber: "109-65-9" },
+  { name: "Methyl Bromoacetate", category: "fine-chemicals", group: "Bromine Derivatives", casNumber: "96-32-2" },
+  { name: "Ethyl Bromoacetate", category: "fine-chemicals", group: "Bromine Derivatives", casNumber: "105-36-2" },
+  { name: "2-Bromopropionic Acid", category: "fine-chemicals", group: "Bromine Derivatives", casNumber: "598-72-1" },
+  { name: "2-Bromoethylamine Hydrobromide", category: "fine-chemicals", group: "Bromine Derivatives", casNumber: "2576-47-8" },
+  { name: "Bromoacetic Acid", category: "fine-chemicals", group: "Bromine Derivatives", casNumber: "79-08-3" },
+  { name: "4-Bromobenzaldehyde", category: "fine-chemicals", group: "Bromine Derivatives", casNumber: "1122-91-4" },
+  { name: "2-Bromoaniline", category: "fine-chemicals", group: "Bromine Derivatives", casNumber: "615-36-1" },
+  { name: "4-Bromoaniline", category: "fine-chemicals", group: "Bromine Derivatives", casNumber: "106-40-1" },
+  { name: "2-Bromophenol", category: "fine-chemicals", group: "Bromine Derivatives", casNumber: "95-56-7" },
+  { name: "4-Bromophenol", category: "fine-chemicals", group: "Bromine Derivatives", casNumber: "106-41-2" },
+  { name: "2-Bromobenzoic Acid", category: "fine-chemicals", group: "Bromine Derivatives", casNumber: "88-65-3" },
+  { name: "4-Bromobenzoic Acid", category: "fine-chemicals", group: "Bromine Derivatives", casNumber: "586-76-5" },
+  { name: "4-Bromotoluene", category: "fine-chemicals", group: "Bromine Derivatives", casNumber: "106-38-7" },
+  { name: "Benzyl Bromide", category: "fine-chemicals", group: "Bromine Derivatives", casNumber: "100-39-0" },
+  { name: "Copper(I) Bromide", category: "fine-chemicals", group: "Bromine Derivatives", casNumber: "7787-70-4" },
+  { name: "Zinc Bromide", category: "fine-chemicals", group: "Bromine Derivatives", casNumber: "7699-45-8" },
+  { name: "Iso Propyl Bromide (IPBr)", category: "fine-chemicals", group: "Bromine Derivatives", casNumber: "75-26-3" },
+  { name: "N Butyl Bromide (NBBr)", category: "fine-chemicals", group: "Bromine Derivatives", casNumber: "109-65-9" },
+  { name: "Sodium Bromide", category: "fine-chemicals", group: "Bromine Derivatives", casNumber: "7647-15-6" },
+  { name: "Potassium Bromide", category: "fine-chemicals", group: "Bromine Derivatives", casNumber: "7758-02-3" },
+  { name: "Calcium Bromide", category: "fine-chemicals", group: "Bromine Derivatives", casNumber: "7789-41-5" },
+  { name: "Trimethylsulfoxonium Bromide", category: "fine-chemicals", group: "Bromine Derivatives", casNumber: "25596-24-1" },
 
-  // ── Herbal Extracts & Phytoextracts ───────────────────────────
-  { name: "Curcumin (Turmeric Extract)", category: "herbal-extracts-phytoextracts", casNumber: "458-37-7", application: "Standardised turmeric extract", featured: true },
-  { name: "Green Tea Extract (EGCG)", category: "herbal-extracts-phytoextracts", casNumber: "989-51-5", application: "Antioxidant polyphenol extract" },
-  { name: "Quercetin", category: "herbal-extracts-phytoextracts", casNumber: "117-39-5", application: "Flavonoid for nutraceutical use" },
-  { name: "Rutin", category: "herbal-extracts-phytoextracts", casNumber: "153-18-4", application: "Bioflavonoid extract" },
-  { name: "Boswellia Serrata Extract", category: "herbal-extracts-phytoextracts", application: "Standardised botanical extract" },
+  // Lithium Derivatives
+  { name: "Lithium Iodide", category: "fine-chemicals", group: "Lithium Derivatives", casNumber: "10377-51-2" },
+  { name: "Lithium Bromide", category: "fine-chemicals", group: "Lithium Derivatives", casNumber: "7550-35-8" },
+  { name: "Lithium Citrate", category: "fine-chemicals", group: "Lithium Derivatives", casNumber: "919-16-4" },
+  { name: "Lithium Carbonate", category: "fine-chemicals", group: "Lithium Derivatives", casNumber: "554-13-2" },
+  { name: "Lithium Hydroxide Monohydrate", category: "fine-chemicals", group: "Lithium Derivatives", casNumber: "1310-66-3" },
+  { name: "Lithium Chloride", category: "fine-chemicals", group: "Lithium Derivatives", casNumber: "7447-41-8" },
+  { name: "Lithium Acetate", category: "fine-chemicals", group: "Lithium Derivatives", casNumber: "546-89-4" },
+  { name: "Lithium Nitrate", category: "fine-chemicals", group: "Lithium Derivatives", casNumber: "7790-69-4" },
+  { name: "Lithium Sulfate Monohydrate", category: "fine-chemicals", group: "Lithium Derivatives", casNumber: "10102-25-7" },
 
-  // ── Essential Oils & Aroma Chemicals ──────────────────────────
-  { name: "Menthol", category: "essential-oils-aroma-chemicals", casNumber: "89-78-1", application: "Flavour, fragrance and topical use", featured: true },
-  { name: "Eucalyptol (1,8-Cineole)", category: "essential-oils-aroma-chemicals", casNumber: "470-82-6", application: "Aroma and personal care" },
-  { name: "Vanillin", category: "essential-oils-aroma-chemicals", casNumber: "121-33-5", application: "Flavour and fragrance ingredient" },
-  { name: "Limonene", category: "essential-oils-aroma-chemicals", casNumber: "138-86-3", application: "Citrus aroma and solvent" },
-  { name: "Citral", category: "essential-oils-aroma-chemicals", casNumber: "5392-40-5", application: "Lemon aroma chemical" },
+  // Pyridine Derivatives
+  { name: "2-Bromopyridine", category: "fine-chemicals", group: "Pyridine Derivatives", casNumber: "109-04-6" },
+  { name: "3-Bromopyridine", category: "fine-chemicals", group: "Pyridine Derivatives", casNumber: "626-55-1" },
+  { name: "4-Bromopyridine", category: "fine-chemicals", group: "Pyridine Derivatives", casNumber: "1120-87-2" },
+  { name: "2-Iodopyridine", category: "fine-chemicals", group: "Pyridine Derivatives", casNumber: "5029-67-4" },
+  { name: "4-Iodopyridine", category: "fine-chemicals", group: "Pyridine Derivatives", casNumber: "15854-87-2" },
+  { name: "2-Bromo-5-Methylpyridine", category: "fine-chemicals", group: "Pyridine Derivatives", casNumber: "3510-66-5" },
+  { name: "3-Bromo-5-Methylpyridine", category: "fine-chemicals", group: "Pyridine Derivatives", casNumber: "3430-16-8" },
+  { name: "2-Chloropyridine", category: "fine-chemicals", group: "Pyridine Derivatives", casNumber: "109-09-1" },
+  { name: "3-Chloropyridine", category: "fine-chemicals", group: "Pyridine Derivatives", casNumber: "626-60-8" },
+  { name: "4-Chloropyridine Hydrochloride", category: "fine-chemicals", group: "Pyridine Derivatives", casNumber: "19524-06-2" },
+  { name: "3-Aminopyridine", category: "fine-chemicals", group: "Pyridine Derivatives", casNumber: "462-08-8" },
+  { name: "4-Aminopyridine", category: "fine-chemicals", group: "Pyridine Derivatives", casNumber: "504-24-5" },
 
-  // ── Feed Ingredients ──────────────────────────────────────────
-  { name: "DL-Methionine", category: "feed-ingredients", casNumber: "59-51-8", application: "Essential amino acid for animal nutrition", featured: true },
-  { name: "L-Lysine HCl", category: "feed-ingredients", casNumber: "657-27-2", application: "Essential amino acid feed additive" },
-  { name: "Choline Chloride", category: "feed-ingredients", casNumber: "67-48-1", application: "Feed additive / vitamin source" },
-  { name: "Betaine Anhydrous", category: "feed-ingredients", casNumber: "107-43-7", application: "Methyl donor and osmolyte for feed" },
-  { name: "Calcium Propionate", category: "feed-ingredients", casNumber: "4075-81-4", application: "Preservative / mould inhibitor in feed" },
+  // Quaternary Ammonium Salts
+  { name: "Tetrabutylammonium Bromide", category: "fine-chemicals", group: "Quaternary Ammonium Salts", casNumber: "1643-19-2" },
+  { name: "Tetrabutylammonium Iodide", category: "fine-chemicals", group: "Quaternary Ammonium Salts", casNumber: "311-28-4" },
+  { name: "Tetraethylammonium Iodide", category: "fine-chemicals", group: "Quaternary Ammonium Salts", casNumber: "68-05-3" },
+  { name: "Tetraethylammonium Bromide", category: "fine-chemicals", group: "Quaternary Ammonium Salts", casNumber: "71-91-0" },
+  { name: "Benzyltriethylammonium Chloride", category: "fine-chemicals", group: "Quaternary Ammonium Salts", casNumber: "56-37-1" },
+  { name: "Methyltrioctylammonium Chloride (Aliquat 336)", category: "fine-chemicals", group: "Quaternary Ammonium Salts", casNumber: "5137-55-3" },
+  { name: "Tetrabutylammonium Chloride", category: "fine-chemicals", group: "Quaternary Ammonium Salts", casNumber: "1112-67-0" },
+  { name: "Tetrabutylammonium Hydrogen Sulfate", category: "fine-chemicals", group: "Quaternary Ammonium Salts", casNumber: "32503-27-8" },
+
+  // Boronic Acids
+  { name: "Phenylboronic Acid", category: "fine-chemicals", group: "Boronic Acids", casNumber: "98-80-6" },
+  { name: "4-Bromophenylboronic Acid", category: "fine-chemicals", group: "Boronic Acids", casNumber: "5467-74-3" },
+  { name: "4-Methoxyphenylboronic Acid", category: "fine-chemicals", group: "Boronic Acids", casNumber: "5720-07-0" },
+  { name: "4-Pyridylboronic Acid", category: "fine-chemicals", group: "Boronic Acids", casNumber: "1692-15-5" },
+  { name: "3-Pyridylboronic Acid", category: "fine-chemicals", group: "Boronic Acids", casNumber: "1692-25-7" },
+  { name: "2-Pyridylboronic Acid", category: "fine-chemicals", group: "Boronic Acids", casNumber: "197958-29-5" },
+  { name: "4-Fluorophenylboronic Acid", category: "fine-chemicals", group: "Boronic Acids", casNumber: "1765-93-1" },
+  { name: "3-Fluorophenylboronic Acid", category: "fine-chemicals", group: "Boronic Acids", casNumber: "768-35-4" },
+  { name: "4-Chlorophenylboronic Acid", category: "fine-chemicals", group: "Boronic Acids", casNumber: "1679-18-1" },
+  { name: "3-Chlorophenylboronic Acid", category: "fine-chemicals", group: "Boronic Acids", casNumber: "63503-60-6" },
+  { name: "4-Cyanophenylboronic Acid", category: "fine-chemicals", group: "Boronic Acids", casNumber: "126747-14-6" },
+  { name: "3,5-Difluorophenylboronic Acid", category: "fine-chemicals", group: "Boronic Acids", casNumber: "156545-07-0" },
+  { name: "2,4-Difluorophenylboronic Acid", category: "fine-chemicals", group: "Boronic Acids", casNumber: "144025-03-6" },
+  { name: "3-Methoxyphenylboronic Acid", category: "fine-chemicals", group: "Boronic Acids", casNumber: "10365-98-7" },
+  { name: "2-Methoxyphenylboronic Acid", category: "fine-chemicals", group: "Boronic Acids", casNumber: "6165-68-0" },
+  { name: "4-Formylphenylboronic Acid", category: "fine-chemicals", group: "Boronic Acids", casNumber: "87199-17-5" },
+
+  // Organosilanes
+  { name: "3-Aminopropyltriethoxysilane", category: "fine-chemicals", group: "Organosilanes", casNumber: "919-30-2" },
+  { name: "Vinyltrimethoxysilane", category: "fine-chemicals", group: "Organosilanes", casNumber: "2768-02-7" },
+  { name: "3-Glycidoxypropyltrimethoxysilane", category: "fine-chemicals", group: "Organosilanes", casNumber: "2530-83-8" },
+  { name: "Methacryloxypropyltrimethoxysilane", category: "fine-chemicals", group: "Organosilanes", casNumber: "2530-85-0" },
+
+  // Acid Chlorides
+  { name: "Chloroacetyl Chloride", category: "fine-chemicals", group: "Acid Chlorides", casNumber: "79-04-9" },
+  { name: "4-Chlorobenzoyl Chloride", category: "fine-chemicals", group: "Acid Chlorides", casNumber: "122-01-0" },
+  { name: "4-Chlorobutyryl Chloride", category: "fine-chemicals", group: "Acid Chlorides", casNumber: "4635-59-0" },
+  { name: "2-Chlorobenzoyl Chloride", category: "fine-chemicals", group: "Acid Chlorides", casNumber: "609-65-4" },
+  { name: "Pivaloyl Chloride", category: "fine-chemicals", group: "Acid Chlorides", casNumber: "3282-30-2" },
+  { name: "Isobutyryl Chloride", category: "fine-chemicals", group: "Acid Chlorides", casNumber: "79-30-1" },
+  { name: "Benzyl Chloride", category: "fine-chemicals", group: "Acid Chlorides", casNumber: "100-44-7" },
+  { name: "2-Ethylhexanoyl Chloride", category: "fine-chemicals", group: "Acid Chlorides", casNumber: "760-67-8" },
+  { name: "3-Chloropropionyl Chloride", category: "fine-chemicals", group: "Acid Chlorides", casNumber: "625-36-5" },
+  { name: "2-Chloropropionyl Chloride", category: "fine-chemicals", group: "Acid Chlorides", casNumber: "4270-56-6" },
+  { name: "Ortho Chloro Benzyl Chloride (o-Chlorobenzyl Chloride)", category: "fine-chemicals", group: "Acid Chlorides", casNumber: "611-19-8" },
+  { name: "n-Butyryl Chloride", category: "fine-chemicals", group: "Acid Chlorides", casNumber: "141-75-3" },
+  { name: "3,4-Dichlorobenzoyl Chloride", category: "fine-chemicals", group: "Acid Chlorides", casNumber: "3024-72-4" },
+
+  // ═══════════════ API INTERMEDIATES ═══════════════
+  { name: "4-Nitrobenzaldehyde", category: "api-intermediates", casNumber: "555-16-8", application: "Nifedipine, Nimodipine, Nicardipine" },
+  { name: "3-Nitrobenzaldehyde", category: "api-intermediates", casNumber: "99-61-6", application: "Erlotinib, Entacapone" },
+  { name: "Isatoic Anhydride", category: "api-intermediates", casNumber: "118-48-9", application: "Pazopanib, Gefitinib, Albendazole, Mebendazole" },
+  { name: "2-Nitrobenzaldehyde", category: "api-intermediates", casNumber: "552-89-6", application: "Cinoxacin, Quinoline Derivatives" },
+  { name: "2-Aminobenzamide", category: "api-intermediates", casNumber: "88-68-6", application: "Gefitinib, Erlotinib, Lapatinib" },
+  { name: "Benzylamine", category: "api-intermediates", casNumber: "100-46-9", application: "Amlodipine, Selegiline, Imatinib" },
+  { name: "Anthranilic Acid (2-Aminobenzoic Acid)", category: "api-intermediates", casNumber: "118-92-3", application: "Mefenamic Acid, Furosemide" },
+  { name: "Guanidine Carbonate", category: "api-intermediates", casNumber: "593-85-1", application: "Metformin, Famotidine" },
+  { name: "Methyl 1-(Mercaptomethyl)cyclopropaneacetate", category: "api-intermediates", casNumber: "152922-73-1", application: "Captopril" },
+  { name: "2-[1-(Mercaptomethyl)cyclopropyl]acetic acid", category: "api-intermediates", casNumber: "162515-68-6", application: "Captopril" },
+  { name: "5-acetylamino-2,4,6-triiodo-isophthalic acid", category: "api-intermediates", casNumber: "90947-02-7", application: "Iohexol, Iopamidol, Ioversol, Iomeprol" },
+  { name: "5-amino-2,4,6-triiodoisophthaloyl dichloride", category: "api-intermediates", casNumber: "37441-29-5", application: "Iohexol, Iopamidol, Ioversol, Iomeprol" },
+
+  // ═══════════════ SPECIALTY CHEMICALS ═══════════════
+  { name: "Pyruvic Acid", category: "specialty-chemicals", casNumber: "127-17-3" },
+  { name: "Ethyl Pyruvate", category: "specialty-chemicals", casNumber: "617-35-6" },
+  { name: "Methyl Pyruvate", category: "specialty-chemicals", casNumber: "600-22-6" },
+  { name: "Indazole", category: "specialty-chemicals", casNumber: "271-44-3" },
+  { name: "Pyrazole", category: "specialty-chemicals", casNumber: "288-13-1" },
+  { name: "Ammonium Molybdate", category: "specialty-chemicals", casNumber: "12054-85-2" },
+  { name: "Ammonium Para Tungstate", category: "specialty-chemicals", casNumber: "11120-25-5" },
+  { name: "Para Anisic Aldehyde", category: "specialty-chemicals", casNumber: "123-11-5" },
+  { name: "Methanesulfonyl Chloride", category: "specialty-chemicals", casNumber: "124-63-0" },
+  { name: "1,1'-Carbonyldiimidazole (CDI)", category: "specialty-chemicals", casNumber: "530-62-1" },
+
+  // ═══════════════ HERBAL EXTRACT & PHYTOCHEMICALS ═══════════════
+  // Herbal Extracts
+  { name: "Ashwagandha Extract", category: "herbal-extract-phytochemicals", group: "Herbal Extracts" },
+  { name: "Boswellia Serrata Extract", category: "herbal-extract-phytochemicals", group: "Herbal Extracts" },
+  { name: "Bacopa Monnieri Extract", category: "herbal-extract-phytochemicals", group: "Herbal Extracts" },
+  { name: "Coleus Forskohlii Extract", category: "herbal-extract-phytochemicals", group: "Herbal Extracts" },
+  { name: "Gymnema Sylvestre Extract", category: "herbal-extract-phytochemicals", group: "Herbal Extracts" },
+  { name: "Curcumin (Turmeric Extract)", category: "herbal-extract-phytochemicals", group: "Herbal Extracts" },
+  { name: "Safed Musli Extract", category: "herbal-extract-phytochemicals", group: "Herbal Extracts" },
+  { name: "Tribulus Terrestris Extract", category: "herbal-extract-phytochemicals", group: "Herbal Extracts" },
+  { name: "Mucuna Pruriens Extract", category: "herbal-extract-phytochemicals", group: "Herbal Extracts" },
+  { name: "Shatavari Extract", category: "herbal-extract-phytochemicals", group: "Herbal Extracts" },
+  { name: "Green Tea Extract", category: "herbal-extract-phytochemicals", group: "Herbal Extracts" },
+  { name: "Ginkgo Biloba Extract", category: "herbal-extract-phytochemicals", group: "Herbal Extracts" },
+  { name: "Ginseng Extract", category: "herbal-extract-phytochemicals", group: "Herbal Extracts" },
+  { name: "Piperine (Black Pepper Extract)", category: "herbal-extract-phytochemicals", group: "Herbal Extracts" },
+  { name: "Milk Thistle Extract", category: "herbal-extract-phytochemicals", group: "Herbal Extracts" },
+  { name: "Grape Seed Extract", category: "herbal-extract-phytochemicals", group: "Herbal Extracts" },
+  { name: "Fenugreek Extract", category: "herbal-extract-phytochemicals", group: "Herbal Extracts" },
+  { name: "Amla Extract", category: "herbal-extract-phytochemicals", group: "Herbal Extracts" },
+  { name: "Neem Extract", category: "herbal-extract-phytochemicals", group: "Herbal Extracts" },
+  { name: "Spirulina Powder/Extract", category: "herbal-extract-phytochemicals", group: "Herbal Extracts" },
+  { name: "Aloe Vera Extract", category: "herbal-extract-phytochemicals", group: "Herbal Extracts" },
+
+  // Phytochemical Active Ingredients
+  { name: "Curcumin 95%", category: "herbal-extract-phytochemicals", group: "Phytochemical Active Ingredients" },
+  { name: "Piperine 95%", category: "herbal-extract-phytochemicals", group: "Phytochemical Active Ingredients" },
+  { name: "Berberine HCl", category: "herbal-extract-phytochemicals", group: "Phytochemical Active Ingredients" },
+  { name: "5-Hydroxytryptophan (5-HTP)", category: "herbal-extract-phytochemicals", group: "Phytochemical Active Ingredients" },
+  { name: "Natural Lycopene", category: "herbal-extract-phytochemicals", group: "Phytochemical Active Ingredients" },
+  { name: "Natural Beta Carotene", category: "herbal-extract-phytochemicals", group: "Phytochemical Active Ingredients" },
+  { name: "Forskolin", category: "herbal-extract-phytochemicals", group: "Phytochemical Active Ingredients" },
+  { name: "Protodioscin", category: "herbal-extract-phytochemicals", group: "Phytochemical Active Ingredients" },
+  { name: "Sennosides", category: "herbal-extract-phytochemicals", group: "Phytochemical Active Ingredients" },
+  { name: "Lutein", category: "herbal-extract-phytochemicals", group: "Phytochemical Active Ingredients" },
+  { name: "Zeaxanthin", category: "herbal-extract-phytochemicals", group: "Phytochemical Active Ingredients" },
+  { name: "Quercetin", category: "herbal-extract-phytochemicals", group: "Phytochemical Active Ingredients" },
+  { name: "Rutin", category: "herbal-extract-phytochemicals", group: "Phytochemical Active Ingredients" },
+  { name: "Hesperidin", category: "herbal-extract-phytochemicals", group: "Phytochemical Active Ingredients" },
+  { name: "Diosmin", category: "herbal-extract-phytochemicals", group: "Phytochemical Active Ingredients" },
+  { name: "Apigenin", category: "herbal-extract-phytochemicals", group: "Phytochemical Active Ingredients" },
+  { name: "Ellagic Acid", category: "herbal-extract-phytochemicals", group: "Phytochemical Active Ingredients" },
+  { name: "Ursolic Acid", category: "herbal-extract-phytochemicals", group: "Phytochemical Active Ingredients" },
+  { name: "Rosmarinic Acid", category: "herbal-extract-phytochemicals", group: "Phytochemical Active Ingredients" },
+  { name: "Chlorogenic Acid", category: "herbal-extract-phytochemicals", group: "Phytochemical Active Ingredients" },
+  { name: "Luteolin", category: "herbal-extract-phytochemicals", group: "Phytochemical Active Ingredients" },
+  { name: "Resveratrol", category: "herbal-extract-phytochemicals", group: "Phytochemical Active Ingredients" },
+  { name: "Coenzyme Q10", category: "herbal-extract-phytochemicals", group: "Phytochemical Active Ingredients" },
+  { name: "Astaxanthin", category: "herbal-extract-phytochemicals", group: "Phytochemical Active Ingredients" },
+
+  // ═══════════════ ESSENTIAL OILS & AROMA CHEMICALS ═══════════════
+  // Essential Oils
+  { name: "Lemongrass Oil", category: "essential-oils-aroma-chemicals", group: "Essential Oils" },
+  { name: "Citronella Oil", category: "essential-oils-aroma-chemicals", group: "Essential Oils" },
+  { name: "Basil Oil", category: "essential-oils-aroma-chemicals", group: "Essential Oils" },
+  { name: "Palmarosa Oil", category: "essential-oils-aroma-chemicals", group: "Essential Oils" },
+  { name: "Spearmint Oil", category: "essential-oils-aroma-chemicals", group: "Essential Oils" },
+  { name: "Mentha Piperita Oil", category: "essential-oils-aroma-chemicals", group: "Essential Oils" },
+  { name: "Mentha Citrata Oil", category: "essential-oils-aroma-chemicals", group: "Essential Oils" },
+  { name: "Neem Oil", category: "essential-oils-aroma-chemicals", group: "Essential Oils" },
+  { name: "Eucalyptus Oil", category: "essential-oils-aroma-chemicals", group: "Essential Oils" },
+  { name: "Tea Tree Oil", category: "essential-oils-aroma-chemicals", group: "Essential Oils" },
+  { name: "Lavender Oil", category: "essential-oils-aroma-chemicals", group: "Essential Oils" },
+  { name: "Orange Oil", category: "essential-oils-aroma-chemicals", group: "Essential Oils" },
+  { name: "Lemon Oil", category: "essential-oils-aroma-chemicals", group: "Essential Oils" },
+
+  // Spice Oils
+  { name: "Cardamom Oil", category: "essential-oils-aroma-chemicals", group: "Spice Oils" },
+  { name: "Clove Oil", category: "essential-oils-aroma-chemicals", group: "Spice Oils" },
+  { name: "Cinnamon Oil", category: "essential-oils-aroma-chemicals", group: "Spice Oils" },
+  { name: "Ginger Oil", category: "essential-oils-aroma-chemicals", group: "Spice Oils" },
+  { name: "Garlic Oil", category: "essential-oils-aroma-chemicals", group: "Spice Oils" },
+  { name: "Coriander Oil", category: "essential-oils-aroma-chemicals", group: "Spice Oils" },
+  { name: "Cumin Seed Oil", category: "essential-oils-aroma-chemicals", group: "Spice Oils" },
+  { name: "Fennel Oil", category: "essential-oils-aroma-chemicals", group: "Spice Oils" },
+  { name: "Rosemary Oil", category: "essential-oils-aroma-chemicals", group: "Spice Oils" },
+  { name: "Thyme Oil", category: "essential-oils-aroma-chemicals", group: "Spice Oils" },
+  { name: "Turmeric Oil", category: "essential-oils-aroma-chemicals", group: "Spice Oils" },
+  { name: "Vanilla Oil", category: "essential-oils-aroma-chemicals", group: "Spice Oils" },
+  { name: "Nutmeg Oil", category: "essential-oils-aroma-chemicals", group: "Spice Oils" },
+  { name: "Black Pepper Oil", category: "essential-oils-aroma-chemicals", group: "Spice Oils" },
+  { name: "Ajwain Oil", category: "essential-oils-aroma-chemicals", group: "Spice Oils" },
+  { name: "Celery Seed Oil", category: "essential-oils-aroma-chemicals", group: "Spice Oils" },
+  { name: "Dill Seed Oil", category: "essential-oils-aroma-chemicals", group: "Spice Oils" },
+  { name: "Cassia Oil", category: "essential-oils-aroma-chemicals", group: "Spice Oils" },
+
+  // Aromatic Chemicals
+  { name: "Anethole", category: "essential-oils-aroma-chemicals", group: "Aromatic Chemicals" },
+  { name: "Geraniol", category: "essential-oils-aroma-chemicals", group: "Aromatic Chemicals" },
+  { name: "Linalool", category: "essential-oils-aroma-chemicals", group: "Aromatic Chemicals" },
+  { name: "Linalyl Acetate", category: "essential-oils-aroma-chemicals", group: "Aromatic Chemicals" },
+  { name: "Methyl Chavicol", category: "essential-oils-aroma-chemicals", group: "Aromatic Chemicals" },
+  { name: "Terpineol", category: "essential-oils-aroma-chemicals", group: "Aromatic Chemicals" },
+  { name: "Terpene Hydrate", category: "essential-oils-aroma-chemicals", group: "Aromatic Chemicals" },
+  { name: "Vanillin", category: "essential-oils-aroma-chemicals", group: "Aromatic Chemicals" },
+  { name: "Ethyl Vanillin", category: "essential-oils-aroma-chemicals", group: "Aromatic Chemicals" },
+  { name: "Citral", category: "essential-oils-aroma-chemicals", group: "Aromatic Chemicals" },
+  { name: "Eugenol", category: "essential-oils-aroma-chemicals", group: "Aromatic Chemicals" },
+  { name: "Citronellol", category: "essential-oils-aroma-chemicals", group: "Aromatic Chemicals" },
+  { name: "Eugenyl Acetate", category: "essential-oils-aroma-chemicals", group: "Aromatic Chemicals" },
+  { name: "Benzyl Acetate", category: "essential-oils-aroma-chemicals", group: "Aromatic Chemicals" },
+  { name: "Citronellal", category: "essential-oils-aroma-chemicals", group: "Aromatic Chemicals" },
+
+  // Mint Products & Derivatives
+  { name: "Menthol Crystals", category: "essential-oils-aroma-chemicals", group: "Mint Products & Derivatives" },
+  { name: "Menthol Flakes", category: "essential-oils-aroma-chemicals", group: "Mint Products & Derivatives" },
+  { name: "Liquid Menthol", category: "essential-oils-aroma-chemicals", group: "Mint Products & Derivatives" },
+  { name: "Mentha Arvensis Oil", category: "essential-oils-aroma-chemicals", group: "Mint Products & Derivatives" },
+  { name: "Menthone", category: "essential-oils-aroma-chemicals", group: "Mint Products & Derivatives" },
+  { name: "Neomenthol", category: "essential-oils-aroma-chemicals", group: "Mint Products & Derivatives" },
+  { name: "Isomenthol", category: "essential-oils-aroma-chemicals", group: "Mint Products & Derivatives" },
+  { name: "Mint Terpenes", category: "essential-oils-aroma-chemicals", group: "Mint Products & Derivatives" },
+  { name: "L-Limonene", category: "essential-oils-aroma-chemicals", group: "Mint Products & Derivatives" },
+  { name: "Dementholised Peppermint Oil", category: "essential-oils-aroma-chemicals", group: "Mint Products & Derivatives" },
+  { name: "Peppermint Oil", category: "essential-oils-aroma-chemicals", group: "Mint Products & Derivatives" },
+  { name: "Menthyl Acetate", category: "essential-oils-aroma-chemicals", group: "Mint Products & Derivatives" },
 ];

@@ -98,7 +98,7 @@ export async function sendInquiryEmails(data: InquiryEmailData): Promise<{ sent:
             <p>Thank you for sharing your requirement with Krion International. Our team has received your enquiry${
               data.productName ? ` regarding <strong>${data.productName}</strong>` : ""
             } and will get back to you shortly.</p>
-            <p>Warm regards,<br/>Krion International<br/>Ahmedabad, Gujarat, India<br/>info@krioninternational.com</p>
+            <p>Warm regards,<br/>Krion International<br/>C-359, SOBO Center, Gala Gymkhana Road, South Bopal, Ahmedabad - 380058, Gujarat, India<br/>info@krioninternational.com</p>
           </div>
         </div>`,
     });
